@@ -1,0 +1,256 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+  color: #23332d;
+  background: #f5f7f4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 64px 20px 32px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  width: min(100%, 640px);
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #648274;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.eyebrow span {
+  color: #a7b6ac;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 2.6rem);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  color: #78857e;
+  font-size: 0.95rem;
+}
+
+.task-card {
+  padding: 28px;
+  border: 1px solid #e8ede8;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgb(42 65 51 / 5%);
+}
+
+.task-form {
+  display: flex;
+  gap: 10px;
+}
+
+.task-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #dfe7e1;
+  border-radius: 10px;
+  outline: none;
+  background: #fbfcfb;
+  color: #23332d;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.task-form input::placeholder {
+  color: #a0aaa4;
+}
+
+.task-form input:focus {
+  border-color: #6b947d;
+  box-shadow: 0 0 0 3px rgb(107 148 125 / 14%);
+}
+
+.add-button {
+  flex: 0 0 auto;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #527b64;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 650;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.add-button:hover {
+  background: #416850;
+}
+
+.add-button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible,
+.task-checkbox:focus-visible {
+  outline: 3px solid #a6c5af;
+  outline-offset: 3px;
+}
+
+.form-message {
+  min-height: 20px;
+  margin: 7px 0 13px;
+  color: #a33e37;
+  font-size: 0.82rem;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #edf0ed;
+}
+
+.list-header h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.task-counts {
+  display: flex;
+  gap: 14px;
+  color: #829087;
+  font-size: 0.8rem;
+}
+
+.task-counts strong {
+  margin-left: 3px;
+  color: #527b64;
+  font-size: 0.88rem;
+}
+
+.task-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 2px;
+  border-bottom: 1px solid #f0f2f0;
+}
+
+.task-checkbox {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: #527b64;
+  cursor: pointer;
+}
+
+.task-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.task-item.is-complete .task-text {
+  color: #9aa49d;
+  text-decoration: line-through;
+  text-decoration-color: #aeb8b0;
+}
+
+.delete-button {
+  flex: 0 0 auto;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #929c95;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.delete-button:hover {
+  background: #fff2f0;
+  color: #a33e37;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 30px 8px 18px;
+  color: #929d95;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.page-footer {
+  padding-top: 24px;
+  color: #a0aaa3;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 38px 16px 24px;
+  }
+
+  .task-card {
+    padding: 20px 17px;
+    border-radius: 14px;
+  }
+
+  .add-button {
+    padding: 0 13px;
+  }
+
+  .task-counts {
+    gap: 9px;
+    font-size: 0.76rem;
+  }
+}
